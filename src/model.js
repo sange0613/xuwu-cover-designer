@@ -1,5 +1,3 @@
-import { xhsLayouts } from "./xhsTemplates.js";
-
 export const uid = () => crypto.randomUUID();
 export const SANS = "Noto Sans SC Variable";
 export const SERIF = "Noto Serif SC Variable";
@@ -182,12 +180,6 @@ export const presets = [
     },
   ]),
 ];
-
-presets.push(
-  ...xhsLayouts.map(({ id, name, fontFamily = SANS, layers }) =>
-    preset(id, name, "小红书", fontFamily, layers),
-  ),
-);
 
 export const cloneLayers = (layers, scale = 1) =>
   layers.map((l) => ({
