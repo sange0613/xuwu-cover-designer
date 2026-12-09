@@ -287,7 +287,7 @@ export default function App() {
       `${safeFileName(data.name)}.json`,
     );
   };
-  const exportImages = async (batch, format, quality) => {
+  const exportImages = async (batch, format, quality, original) => {
     if (!photo || busy) return;
     setBusy(true);
     setProgress(0);
@@ -298,15 +298,23 @@ export default function App() {
       const extension = format === "jpeg" ? "jpg" : format;
       const zip = batch ? new (await import("jszip")).default() : null;
       for (let i = 0; i < sources.length; i++) {
+        const source = sources[i];
+        const size = original ? [source.width, source.height] : doc.size;
+        const layers = original
+          ? cloneLayers(
+              photo.layers,
+              Math.min(size[0] / doc.size[0], size[1] / doc.size[1]),
+            )
+          : photo.layers;
         const blob = await renderCover({
-          src: sources[i].src,
-          layers: photo.layers,
-          size: doc.size,
+          src: source.src,
+          layers,
+          size,
           fit: doc.fit,
           format,
           quality,
         });
-        const filename = `${String(i + 1).padStart(2, "0")}-${safeFileName(sources[i].name.replace(/\.[^.]+$/, ""))}.${extension}`;
+        const filename = `${String(i + 1).padStart(2, "0")}-${safeFileName(source.name.replace(/\.[^.]+$/, ""))}.${extension}`;
         if (zip) zip.file(filename, blob);
         else {
           setExportResult({
@@ -548,6 +556,7 @@ export default function App() {
       {dialog?.type === "export" && (
         <ExportDialog
           size={doc.size}
+          originalSize={photo && [photo.width, photo.height]}
           onSize={(size) => update((d) => ({ ...d, size }))}
           photoCount={doc.photos.length}
           onClose={() => setDialog(null)}

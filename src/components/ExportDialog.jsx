@@ -6,6 +6,7 @@ import { sizes } from "../model";
 export function ExportDialog({
   size,
   onSize,
+  originalSize,
   photoCount,
   onExport,
   onClose,
@@ -16,6 +17,7 @@ export function ExportDialog({
 }) {
   const [format, setFormat] = useState("png");
   const [quality, setQuality] = useState(95);
+  const [original, setOriginal] = useState(false);
   const [custom, setCustom] = useState(
     !sizes.some((s) => s.join("x") === size.join("x")),
   );
@@ -26,13 +28,20 @@ export function ExportDialog({
           导出尺寸
           <select
             aria-label="导出尺寸"
-            value={custom ? "custom" : size.join("x")}
+            value={original ? "original" : custom ? "custom" : size.join("x")}
             onChange={(e) => {
-              setCustom(e.target.value === "custom");
-              if (e.target.value !== "custom")
-                onSize(e.target.value.split("x").map(Number));
+              const value = e.target.value;
+              setOriginal(value === "original");
+              if (value === "original") return;
+              setCustom(value === "custom");
+              if (value !== "custom") onSize(value.split("x").map(Number));
             }}
           >
+            {originalSize && (
+              <option value="original">
+                原图尺寸（{originalSize[0]} × {originalSize[1]}）
+              </option>
+            )}
             {sizes.map((s) => (
               <option key={s.join("x")} value={s.join("x")}>
                 {s[0]} × {s[1]}
@@ -41,7 +50,7 @@ export function ExportDialog({
             <option value="custom">自定义尺寸</option>
           </select>
         </label>
-        {custom && (
+        {custom && !original && (
           <div className="custom-size">
             <NumberField
               label="宽度"
@@ -85,14 +94,14 @@ export function ExportDialog({
         <div className="export-actions">
           <button
             className="button primary"
-            onClick={() => onExport(false, format, quality / 100)}
+            onClick={() => onExport(false, format, quality / 100, original)}
           >
             <Download size={17} />
             导出当前封面
           </button>
           <button
             className="button"
-            onClick={() => onExport(true, format, quality / 100)}
+            onClick={() => onExport(true, format, quality / 100, original)}
           >
             <Files size={17} />
             批量套用导出 · {photoCount} 张
