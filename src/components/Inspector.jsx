@@ -18,6 +18,7 @@ import {
   Star,
   Upload,
   Monitor,
+  ChevronDown,
 } from "lucide-react";
 import { IconButton, NumberField } from "./Controls";
 import { normalizeColor, palette } from "../model";
@@ -146,7 +147,7 @@ export function Inspector({
           />
         </div>
       </section>
-      {layer ? (
+      {layer && (
         <>
           <section className="text-properties">
             <label className="stacked-field">
@@ -247,6 +248,11 @@ export function Inspector({
               onChange={(fontSize) => patch({ fontSize })}
               range
             />
+          </section>
+          <details className="inspector-group">
+            <summary>
+              <ChevronDown size={15} /> 位置与角度
+            </summary>
             <NumberField
               label="旋转"
               value={layer.rotation}
@@ -294,7 +300,7 @@ export function Inspector({
                 />
               </div>
             </div>
-          </section>
+          </details>
           <section>
             <h3>文字颜色</h3>
             <ColorField
@@ -325,8 +331,10 @@ export function Inspector({
               range
             />
           </section>
-          <section>
-            <h3>文字效果</h3>
+          <details className="inspector-group">
+            <summary>
+              <ChevronDown size={15} /> 文字效果
+            </summary>
             <NumberField
               label="描边"
               value={layer.stroke}
@@ -403,22 +411,13 @@ export function Inspector({
                 />
               </div>
             )}
-          </section>
+          </details>
         </>
-      ) : (
-        <section>
-          <button
-            className="button full-width"
-            disabled={!photo}
-            onClick={onAdd}
-          >
-            <Plus size={16} />
-            添加文字
-          </button>
-        </section>
       )}
-      <section>
-        <h3>图片适配</h3>
+      <details className="inspector-group">
+        <summary>
+          <ChevronDown size={15} /> 图片适配
+        </summary>
         <select
           aria-label="图片适配"
           value={doc.fit}
@@ -427,7 +426,7 @@ export function Inspector({
           <option value="cover">铺满画布</option>
           <option value="contain">完整显示</option>
         </select>
-      </section>
+      </details>
     </aside>
   );
 }

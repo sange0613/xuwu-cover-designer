@@ -6,6 +6,7 @@ import {
   Download,
   Pencil,
   Check,
+  ChevronDown,
   Save,
   FileImage,
   Search,
@@ -61,8 +62,8 @@ export function Library({
   onRemovePhoto,
 }) {
   const [search, setSearch] = useState("");
-  const templates = [...presets, ...doc.templates].filter(
-    (t) => t.name.includes(search),
+  const templates = [...presets, ...doc.templates].filter((t) =>
+    t.name.includes(search),
   );
   return (
     <aside className="library panel" aria-label="图片与模板">
@@ -110,66 +111,24 @@ export function Library({
         <div className="section-heading">
           <h2>我的模板</h2>
         </div>
-        <div className="template-actions">
-          <button
-            className="button"
-            disabled={!photo}
-            onClick={() => onSaveTemplate("text")}
-          >
-            <Save size={14} />
-            保存文字
-          </button>
-          <button
-            className="button"
-            disabled={!photo}
-            onClick={() => onSaveTemplate("full")}
-          >
-            <FileImage size={14} />
-            保存完整
-          </button>
-        </div>
-        <div className="template-apply-row">
-          <button
-            className="button"
-            disabled={!selectedTemplate || !photo}
-            onClick={() => onApplyTemplate(selectedTemplate)}
-          >
-            套用选中模板
-          </button>
-          <IconButton
-            icon={Pencil}
-            label="重命名模板"
-            disabled={!selectedTemplate || selectedTemplate.builtin}
-            onClick={onRenameTemplate}
-          />
-          <IconButton
-            icon={Trash2}
-            label="删除模板"
-            disabled={!selectedTemplate || selectedTemplate.builtin}
-            onClick={onDeleteTemplate}
-          />
-        </div>
-        <div className="template-actions template-transfer">
-          <button className="button" onClick={onImportTemplate}>
-            <Upload size={14} /> 导入模板
-          </button>
-          <button
-            className="button"
-            disabled={!selectedTemplate}
-            onClick={onExportTemplate}
-          >
-            <Download size={14} /> 导出模板
-          </button>
-        </div>
-        <div className="search-field">
-          <Search size={15} />
-          <input
-            aria-label="搜索模板"
-            placeholder="搜索模板"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-        </div>
+        <button
+          className="button primary full-width template-apply"
+          disabled={!selectedTemplate || !photo}
+          onClick={() => onApplyTemplate(selectedTemplate)}
+        >
+          <Check size={15} /> 套用模板
+        </button>
+        {presets.length + doc.templates.length > 3 && (
+          <div className="search-field">
+            <Search size={15} />
+            <input
+              aria-label="搜索模板"
+              placeholder="搜索模板"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+        )}
         <div className="template-grid">
           {templates.map((t) => (
             <button
@@ -185,6 +144,55 @@ export function Library({
           ))}
         </div>
         {!templates.length && <p className="empty-label">暂无模板</p>}
+        <details className="template-tools">
+          <summary>
+            <ChevronDown size={15} /> 管理模板
+          </summary>
+          <div className="template-actions">
+            <button
+              className="button"
+              disabled={!photo}
+              onClick={() => onSaveTemplate("text")}
+            >
+              <Save size={14} />
+              保存文字
+            </button>
+            <button
+              className="button"
+              disabled={!photo}
+              onClick={() => onSaveTemplate("full")}
+            >
+              <FileImage size={14} />
+              保存完整
+            </button>
+          </div>
+          <div className="template-actions template-transfer">
+            <button className="button" onClick={onImportTemplate}>
+              <Upload size={14} /> 导入模板
+            </button>
+            <button
+              className="button"
+              disabled={!selectedTemplate}
+              onClick={onExportTemplate}
+            >
+              <Download size={14} /> 导出模板
+            </button>
+          </div>
+          <div className="icon-row">
+            <IconButton
+              icon={Pencil}
+              label="重命名模板"
+              disabled={!selectedTemplate || selectedTemplate.builtin}
+              onClick={onRenameTemplate}
+            />
+            <IconButton
+              icon={Trash2}
+              label="删除模板"
+              disabled={!selectedTemplate || selectedTemplate.builtin}
+              onClick={onDeleteTemplate}
+            />
+          </div>
+        </details>
       </section>
     </aside>
   );
