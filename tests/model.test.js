@@ -79,8 +79,8 @@ test("invalid and oversized template documents fail explicitly", () => {
   );
 });
 
-test("six original layouts remain distinct with all original colors", () => {
-  assert.equal(new Set(presets.map((p) => p.id)).size, 6);
+test("built-in layouts remain distinct with all original colors", () => {
+  assert.equal(new Set(presets.map((p) => p.id)).size, 7);
   assert.equal(presets.some((p) => p.category === "小红书"), false);
   assert.equal(palette.length, 25);
   assert.deepEqual(palette[0], ["经典蓝", "#0F4C81"]);

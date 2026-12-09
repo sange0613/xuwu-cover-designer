@@ -181,6 +181,44 @@ export const presets = [
   ]),
 ];
 
+presets.push(
+  preset("shadow-6-6", "6×6 阴影", "建筑", SANS, [
+    ...[
+      { text: "三吉糖水 糖水铺", fontSize: 152, x: 0.476325, y: 0.03753 },
+      { text: "80 m²", fontSize: 108, x: 0.155504, y: 0.143398 },
+      { text: "江苏", fontSize: 66, x: 0.087576, y: 0.22021 },
+    ].map((layer) => ({
+      ...layer,
+      fontWeight: 900,
+      align: "center",
+      originX: "center",
+      shadow: true,
+      shadowX: 6,
+      shadowY: 6,
+    })),
+    {
+      text: "戌無营造",
+      fontSize: 42,
+      fontWeight: 900,
+      align: "center",
+      originX: "center",
+      opacity: 0.297674,
+      x: 0.094977,
+      y: 0.947546,
+    },
+    {
+      text: "PROJECTS",
+      fontSize: 42,
+      fontWeight: 700,
+      align: "center",
+      originX: "center",
+      opacity: 0.302326,
+      x: 0.881501,
+      y: 0.946069,
+    },
+  ]),
+);
+
 export const cloneLayers = (layers, scale = 1) =>
   layers.map((l) => ({
     ...l,
@@ -282,6 +320,7 @@ export function importTemplate(raw) {
       italic: !!l.italic,
       rotation: number(l.rotation, 0, -360, 360),
       align: ["left", "center", "right"].includes(l.align) ? l.align : "left",
+      originX: l.originX === "center" ? "center" : "left",
       stroke: number(l.stroke, 0, 0, 100),
       strokeColor: /^#[\da-f]{6}$/i.test(l.strokeColor)
         ? l.strokeColor

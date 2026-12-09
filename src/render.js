@@ -5,7 +5,7 @@ export function textOptions(layer, size) {
   return {
     left: layer.x * size[0],
     top: layer.y * size[1],
-    originX: "left",
+    originX: layer.originX || "left",
     originY: "top",
     text: layer.text,
     fontFamily: layer.fontFamily,
