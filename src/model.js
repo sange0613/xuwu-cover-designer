@@ -83,106 +83,7 @@ const preset = (id, name, category, family, layers) => ({
 });
 
 export const presets = [
-  preset("architecture", "建筑作品", "建筑", SANS, [
-    { text: "空间之间", fontSize: 168, fontWeight: 300, x: 0.1, y: 0.08 },
-    {
-      text: "ARCHITECTURE / 2026",
-      fontSize: 28,
-      fontWeight: 400,
-      x: 0.11,
-      y: 0.215,
-      charSpacing: 140,
-    },
-    { text: "戌無营造", fontSize: 24, x: 0.1, y: 0.91 },
-  ]),
-  preset("editorial", "杂志封面", "杂志", SERIF, [
-    { text: "建筑\n与生活", fontSize: 134, fontWeight: 600, x: 0.1, y: 0.07 },
-    {
-      text: "EVERYDAY\nARCHITECTURE",
-      fontSize: 24,
-      fontFamily: SANS,
-      fontWeight: 400,
-      x: 0.11,
-      y: 0.3,
-      charSpacing: 140,
-    },
-    { text: "VOL. 01", fontSize: 26, x: 0.1, y: 0.91 },
-  ]),
-  preset("bold", "醒目标题", "醒目", SANS, [
-    {
-      text: "理想的家",
-      fontSize: 176,
-      fontWeight: 900,
-      x: 0.085,
-      y: 0.08,
-      stroke: 5,
-      shadow: true,
-    },
-    {
-      text: "从空间，到生活",
-      fontSize: 52,
-      fontWeight: 600,
-      x: 0.095,
-      y: 0.245,
-      color: "#F5DF4D",
-      stroke: 2,
-    },
-  ]),
-  preset("minimal", "极简留白", "简约", SANS, [
-    { text: "光，落在这里", fontSize: 66, fontWeight: 300, x: 0.1, y: 0.78 },
-    {
-      text: "LIGHT & SPACE",
-      fontSize: 22,
-      fontWeight: 400,
-      x: 0.105,
-      y: 0.86,
-      charSpacing: 160,
-    },
-  ]),
-  preset("before-after", "改造前后", "醒目", SANS, [
-    {
-      text: "改造前 / 改造后",
-      fontSize: 100,
-      fontWeight: 800,
-      x: 0.08,
-      y: 0.08,
-      stroke: 3,
-    },
-    {
-      text: "一次空间的新生",
-      fontSize: 40,
-      fontWeight: 500,
-      x: 0.085,
-      y: 0.18,
-    },
-    {
-      text: "BEFORE / AFTER",
-      fontSize: 26,
-      x: 0.085,
-      y: 0.91,
-      charSpacing: 100,
-    },
-  ]),
-  preset("journal", "生活记录", "简约", SERIF, [
-    {
-      text: "把日子\n过成喜欢的样子",
-      fontSize: 76,
-      fontWeight: 400,
-      x: 0.1,
-      y: 0.1,
-    },
-    {
-      text: "日常片段  /  2026.09",
-      fontSize: 24,
-      fontFamily: SANS,
-      x: 0.105,
-      y: 0.28,
-    },
-  ]),
-];
-
-presets.push(
-  preset("shadow-6-6", "6×6 阴影", "建筑", SANS, [
+  preset("shadow-6-6", "6×6 阴影", "我的", SANS, [
     ...[
       { text: "三吉糖水 糖水铺", fontSize: 152, x: 0.476325, y: 0.03753 },
       { text: "80 m²", fontSize: 108, x: 0.155504, y: 0.143398 },
@@ -217,7 +118,7 @@ presets.push(
       y: 0.946069,
     },
   ]),
-);
+];
 
 export const cloneLayers = (layers, scale = 1) =>
   layers.map((l) => ({

@@ -61,11 +61,8 @@ export function Library({
   onRemovePhoto,
 }) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("全部");
   const templates = [...presets, ...doc.templates].filter(
-    (t) =>
-      t.name.includes(search) &&
-      (category === "全部" || t.category === category),
+    (t) => t.name.includes(search),
   );
   return (
     <aside className="library panel" aria-label="图片与模板">
@@ -111,7 +108,7 @@ export function Library({
       </section>
       <section className="templates-section">
         <div className="section-heading">
-          <h2>模板列表</h2>
+          <h2>我的模板</h2>
         </div>
         <div className="template-actions">
           <button
@@ -172,18 +169,6 @@ export function Library({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-        </div>
-        <div className="category-tabs" role="tablist" aria-label="模板分类">
-          {["全部", "建筑", "杂志", "简约", "醒目", "我的"].map((name) => (
-            <button
-              key={name}
-              role="tab"
-              aria-selected={category === name}
-              onClick={() => setCategory(name)}
-            >
-              {name}
-            </button>
-          ))}
         </div>
         <div className="template-grid">
           {templates.map((t) => (
