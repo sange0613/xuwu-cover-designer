@@ -91,26 +91,23 @@ export function Inspector({
       <section>
         <div className="section-heading">
           <h2>文字层</h2>
-          <div className="icon-row">
-            <IconButton
-              icon={Plus}
-              label="添加文字"
-              onClick={onAdd}
-              disabled={!photo}
-            />
-            <IconButton
-              icon={Copy}
-              label="复制文字"
-              onClick={onCopy}
-              disabled={!layer}
-            />
-            <IconButton
-              icon={Trash2}
-              label="删除文字"
-              onClick={onDelete}
-              disabled={!layer}
-            />
-          </div>
+        </div>
+        <div className="layer-actions">
+          <button className="button primary" onClick={onAdd} disabled={!photo}>
+            <Plus size={16} /> 添加文字
+          </button>
+          <IconButton
+            icon={Copy}
+            label="复制文字"
+            onClick={onCopy}
+            disabled={!layer}
+          />
+          <IconButton
+            icon={Trash2}
+            label="删除文字"
+            onClick={onDelete}
+            disabled={!layer}
+          />
         </div>
         <div className="layer-list">
           {[...(photo?.layers || [])].reverse().map((l) => (

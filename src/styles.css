@@ -278,6 +278,21 @@ small {
   display: grid;
   gap: 8px;
 }
+.photo-actions,
+.layer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.layer-actions {
+  margin-bottom: 8px;
+}
+.layer-actions > .button {
+  flex: 1;
+}
+.template-transfer {
+  margin-bottom: 12px;
+}
 .photo-item {
   display: block;
   position: relative;
@@ -612,14 +627,12 @@ small {
 }
 .number-box input {
   width: 100%;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
   text-align: right;
   padding-right: 8px !important;
   appearance: textfield;
   -moz-appearance: textfield;
-}
-.number-box:has(span) input {
-  padding-right: 22px !important;
 }
 .number-box input::-webkit-inner-spin-button,
 .number-box input::-webkit-outer-spin-button {
@@ -627,8 +640,8 @@ small {
   margin: 0;
 }
 .number-box span {
-  position: absolute;
-  right: 7px;
+  flex: none;
+  margin-left: 4px;
   font-size: 10px;
   color: var(--muted);
   pointer-events: none;
@@ -824,9 +837,54 @@ small {
 .export-result a {
   text-decoration: none;
 }
+@media (min-width: 861px) {
+  .canvas-heading {
+    margin: 12px 14px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .canvas-viewport {
+    margin: 0 14px 12px;
+    border: 1px solid var(--line);
+  }
+  .library {
+    display: grid;
+    grid-template-rows: minmax(180px, 55%) minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .library section {
+    min-height: 0;
+    overflow: auto;
+  }
+  .photos-section {
+    display: flex;
+    flex-direction: column;
+  }
+  .photo-list,
+  .layer-list {
+    align-content: start;
+    border: 1px solid var(--line);
+    padding: 5px;
+  }
+  .photo-list {
+    flex: 1;
+    max-height: none;
+  }
+  .layer-list {
+    min-height: 96px;
+  }
+  .inspector .number-field.with-range {
+    grid-template-columns: minmax(0, 1fr) 90px;
+  }
+  .inspector .number-field.with-range > .field-label {
+    grid-column: 1 / -1;
+  }
+}
 @media (min-width: 1600px) {
   .editor-layout {
-    grid-template-columns: 260px minmax(0, 1fr) 320px;
+    grid-template-columns: 285px minmax(0, 1fr) 340px;
   }
 }
 @media (max-width: 1050px) and (min-width: 861px) {

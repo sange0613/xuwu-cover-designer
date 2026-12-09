@@ -72,8 +72,14 @@ export function Library({
       <section className="photos-section">
         <div className="section-heading">
           <h2>
-            图片列表 <span>{doc.photos.length}</span>
+            封面图片列表 <span>· {doc.photos.length} 张</span>
           </h2>
+        </div>
+        <div className="photo-actions">
+          <button className="button primary" onClick={() => onAddPhotos()}>
+            <Plus size={16} />
+            添加图片
+          </button>
           <IconButton
             icon={Trash2}
             label="移除当前图片"
@@ -81,13 +87,6 @@ export function Library({
             onClick={onRemovePhoto}
           />
         </div>
-        <button
-          className="button subtle full-width"
-          onClick={() => onAddPhotos()}
-        >
-          <Plus size={17} />
-          添加图片
-        </button>
         <div className="photo-list">
           {doc.photos.map((p) => (
             <button
@@ -113,19 +112,6 @@ export function Library({
       <section className="templates-section">
         <div className="section-heading">
           <h2>模板列表</h2>
-          <div className="icon-row">
-            <IconButton
-              icon={Upload}
-              label="导入模板"
-              onClick={onImportTemplate}
-            />
-            <IconButton
-              icon={Download}
-              label="导出选中模板"
-              disabled={!selectedTemplate}
-              onClick={onExportTemplate}
-            />
-          </div>
         </div>
         <div className="template-actions">
           <button
@@ -165,6 +151,18 @@ export function Library({
             disabled={!selectedTemplate || selectedTemplate.builtin}
             onClick={onDeleteTemplate}
           />
+        </div>
+        <div className="template-actions template-transfer">
+          <button className="button" onClick={onImportTemplate}>
+            <Upload size={14} /> 导入模板
+          </button>
+          <button
+            className="button"
+            disabled={!selectedTemplate}
+            onClick={onExportTemplate}
+          >
+            <Download size={14} /> 导出模板
+          </button>
         </div>
         <div className="search-field">
           <Search size={15} />
