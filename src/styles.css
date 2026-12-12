@@ -500,6 +500,16 @@ details[open] > summary svg {
 .canvas-heading span:last-child {
   flex-shrink: 0;
 }
+.canvas-heading .button {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 4px 8px;
+}
+.canvas-footer .canvas-size {
+  min-width: 0;
+  max-width: 52%;
+  font-variant-numeric: tabular-nums;
+}
 .canvas-viewport {
   flex: 1;
   min-height: 0;

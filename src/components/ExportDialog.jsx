@@ -4,8 +4,7 @@ import { Modal, NumberField } from "./Controls";
 import { sizes } from "../model";
 
 export function ExportDialog({
-  size,
-  onSize,
+  size: canvasSize,
   originalSize,
   photoCount,
   onExport,
@@ -16,6 +15,7 @@ export function ExportDialog({
   message,
 }) {
   const [format, setFormat] = useState("png");
+  const [size, onSize] = useState(canvasSize);
   const [quality, setQuality] = useState(95);
   const [original, setOriginal] = useState(false);
   const [custom, setCustom] = useState(
@@ -94,14 +94,18 @@ export function ExportDialog({
         <div className="export-actions">
           <button
             className="button primary"
-            onClick={() => onExport(false, format, quality / 100, original)}
+            onClick={() =>
+              onExport(false, format, quality / 100, original ? null : size)
+            }
           >
             <Download size={17} />
             导出当前封面
           </button>
           <button
             className="button"
-            onClick={() => onExport(true, format, quality / 100, original)}
+            onClick={() =>
+              onExport(true, format, quality / 100, original ? null : size)
+            }
           >
             <Files size={17} />
             批量套用导出 · {photoCount} 张

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Canvas, IText } from "fabric";
-import { ImagePlus, Maximize, Minus, Plus } from "lucide-react";
+import { ImagePlus, Maximize, Minus, Plus, Type } from "lucide-react";
+import { sizes } from "../model";
 import { background, textOptions } from "../render";
 import { ensureFont } from "../fonts";
 import { IconButton } from "./Controls";
@@ -8,6 +9,8 @@ import { IconButton } from "./Controls";
 export function CanvasEditor({
   photo,
   size,
+  onSize,
+  onAddText,
   fit,
   selectedId,
   onSelect,
@@ -170,7 +173,11 @@ export function CanvasEditor({
     <main className="workspace">
       <div className="canvas-heading">
         <span>{photo?.name || "新建封面"}</span>
-        <span>{photo ? "封面画布" : "未添加图片"}</span>
+        {photo && (
+          <button className="button" onClick={onAddText}>
+            <Type size={15} /> 添加文字
+          </button>
+        )}
       </div>
       <div
         className="canvas-viewport"
@@ -197,9 +204,23 @@ export function CanvasEditor({
         )}
       </div>
       <footer className="canvas-footer">
-        <span>
-          {size[0]} × {size[1]} px
-        </span>
+        <select
+          className="canvas-size"
+          aria-label="画布尺寸"
+          value={size.join("x")}
+          onChange={(e) => onSize(e.target.value.split("x").map(Number))}
+        >
+          {!sizes.some(([w, h]) => w === size[0] && h === size[1]) && (
+            <option value={size.join("x")}>
+              {size[0]} × {size[1]} px
+            </option>
+          )}
+          {sizes.map(([w, h]) => (
+            <option key={`${w}x${h}`} value={`${w}x${h}`}>
+              {w} × {h} px
+            </option>
+          ))}
+        </select>
         <div className="zoom-controls">
           <IconButton
             icon={Minus}

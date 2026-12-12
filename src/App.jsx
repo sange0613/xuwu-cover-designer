@@ -287,7 +287,7 @@ export default function App() {
       `${safeFileName(data.name)}.json`,
     );
   };
-  const exportImages = async (batch, format, quality, original) => {
+  const exportImages = async (batch, format, quality, exportSize) => {
     if (!photo || busy) return;
     setBusy(true);
     setProgress(0);
@@ -299,13 +299,14 @@ export default function App() {
       const zip = batch ? new (await import("jszip")).default() : null;
       for (let i = 0; i < sources.length; i++) {
         const source = sources[i];
-        const size = original ? [source.width, source.height] : doc.size;
-        const layers = original
-          ? cloneLayers(
-              photo.layers,
-              Math.min(size[0] / doc.size[0], size[1] / doc.size[1]),
-            )
-          : photo.layers;
+        const size = exportSize || [source.width, source.height];
+        const layers =
+          size[0] !== doc.size[0] || size[1] !== doc.size[1]
+            ? cloneLayers(
+                photo.layers,
+                Math.min(size[0] / doc.size[0], size[1] / doc.size[1]),
+              )
+            : photo.layers;
         const blob = await renderCover({
           src: source.src,
           layers,
@@ -413,7 +414,11 @@ export default function App() {
           />
           <button
             className="button primary"
-            onClick={() => setDialog({ type: "export" })}
+            onClick={() => {
+              setExportResult(null);
+              setExportMessage("");
+              setDialog({ type: "export" });
+            }}
             disabled={!photo || !ready}
           >
             <Download size={17} />
@@ -461,7 +466,15 @@ export default function App() {
           onExportTemplate={exportTemplate}
           onImportTemplate={() => templateInput.current.click()}
           onAddPhotos={addPhotos}
-          onSelectPhoto={(id) => update((d) => ({ ...d, selectedPhotoId: id }))}
+          onSelectPhoto={(id) => {
+            if (id !== photo?.id) {
+              setSelectedId(
+                doc.photos.find((p) => p.id === id)?.layers.at(-1)?.id ?? null,
+              );
+              update((d) => ({ ...d, selectedPhotoId: id }));
+            }
+            setMobileTab("canvas");
+          }}
           onRemovePhoto={() =>
             update((d) => {
               const photos = d.photos.filter((p) => p.id !== photo.id);
@@ -472,6 +485,8 @@ export default function App() {
         <CanvasEditor
           photo={photo}
           size={doc.size}
+          onSize={(size) => update((d) => ({ ...d, size }))}
+          onAddText={addLayer}
           fit={doc.fit}
           selectedId={selectedId}
           onSelect={setSelectedId}
@@ -557,7 +572,6 @@ export default function App() {
         <ExportDialog
           size={doc.size}
           originalSize={photo && [photo.width, photo.height]}
-          onSize={(size) => update((d) => ({ ...d, size }))}
           photoCount={doc.photos.length}
           onClose={() => setDialog(null)}
           onExport={exportImages}
