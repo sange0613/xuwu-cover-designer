@@ -11,6 +11,7 @@ export function CanvasEditor({
   size,
   onSize,
   onAddText,
+  onReplace,
   fit,
   selectedId,
   onSelect,
@@ -174,9 +175,14 @@ export function CanvasEditor({
       <div className="canvas-heading">
         <span>{photo?.name || "新建封面"}</span>
         {photo && (
-          <button className="button" onClick={onAddText}>
-            <Type size={15} /> 添加文字
-          </button>
+          <div className="canvas-actions">
+            <button className="button" onClick={onReplace}>
+              <ImagePlus size={15} /> 换底图
+            </button>
+            <button className="button primary" onClick={onAddText}>
+              <Type size={15} /> 添加文字
+            </button>
+          </div>
         )}
       </div>
       <div

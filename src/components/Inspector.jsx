@@ -85,69 +85,107 @@ export function Inspector({
   onFit,
 }) {
   const layer = photo?.layers.find((l) => l.id === selectedId);
+  const [quickEdit, setQuickEdit] = useState(false);
+  const editingAll = quickEdit && !!photo?.layers.length;
   const patch = (changes) => onPatch(selectedId, changes);
   const favoriteFonts = fonts.filter((f) => favorites.includes(f.family));
   return (
     <aside className="inspector panel" aria-label="文字设置">
       <section>
         <div className="section-heading">
-          <h2>文字层</h2>
-        </div>
-        <div className="layer-actions">
-          <button className="button primary" onClick={onAdd} disabled={!photo}>
-            <Plus size={16} /> 添加文字
+          <h2>
+            文字层 <span>{photo?.layers.length || 0}</span>
+          </h2>
+          <button
+            className="text-button edit-mode"
+            disabled={!photo?.layers.length}
+            aria-pressed={editingAll}
+            onClick={() => setQuickEdit(!editingAll)}
+          >
+            {editingAll ? "完成改字" : "批量改字"}
           </button>
-          <IconButton
-            icon={Copy}
-            label="复制文字"
-            onClick={onCopy}
-            disabled={!layer}
-          />
-          <IconButton
-            icon={Trash2}
-            label="删除文字"
-            onClick={onDelete}
-            disabled={!layer}
-          />
         </div>
-        <div className="layer-list">
-          {[...(photo?.layers || [])].reverse().map((l) => (
-            <div
-              key={l.id}
-              className={`layer-row ${l.id === selectedId ? "selected" : ""}`}
-            >
-              <IconButton
-                icon={l.visible ? Eye : EyeOff}
-                label={`${l.visible ? "隐藏" : "显示"} ${l.text}`}
-                onClick={() => onPatch(l.id, { visible: !l.visible })}
-              />
+        {editingAll ? (
+          <div className="quick-fields">
+            {photo.layers.map((item, index) => (
+              <label key={item.id}>
+                <span>
+                  文字 {index + 1} · {item.fontSize.toFixed(0)} px
+                  {!item.visible && " · 已隐藏"}
+                </span>
+                <textarea
+                  rows={2}
+                  value={item.text}
+                  maxLength={10000}
+                  onFocus={() => onSelect(item.id)}
+                  onChange={(e) => onPatch(item.id, { text: e.target.value })}
+                />
+              </label>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="layer-actions">
               <button
-                className="layer-name"
-                title={l.text}
-                onClick={() => onSelect(l.id)}
+                className="button primary"
+                onClick={onAdd}
+                disabled={!photo}
               >
-                <Type size={15} />
-                <span>{l.text || "空文字层"}</span>
+                <Plus size={16} /> 添加文字
               </button>
+              <IconButton
+                icon={Copy}
+                label="复制文字"
+                onClick={onCopy}
+                disabled={!layer}
+              />
+              <IconButton
+                icon={Trash2}
+                label="删除文字"
+                onClick={onDelete}
+                disabled={!layer}
+              />
             </div>
-          ))}
-        </div>
-        <div className="layer-order">
-          <IconButton
-            icon={ArrowUp}
-            label="文字上移一层"
-            disabled={!layer}
-            onClick={() => onReorder(1)}
-          />
-          <IconButton
-            icon={ArrowDown}
-            label="文字下移一层"
-            disabled={!layer}
-            onClick={() => onReorder(-1)}
-          />
-        </div>
+            <div className="layer-list">
+              {[...(photo?.layers || [])].reverse().map((l) => (
+                <div
+                  key={l.id}
+                  className={`layer-row ${l.id === selectedId ? "selected" : ""}`}
+                >
+                  <IconButton
+                    icon={l.visible ? Eye : EyeOff}
+                    label={`${l.visible ? "隐藏" : "显示"} ${l.text}`}
+                    onClick={() => onPatch(l.id, { visible: !l.visible })}
+                  />
+                  <button
+                    className="layer-name"
+                    title={l.text}
+                    onClick={() => onSelect(l.id)}
+                  >
+                    <Type size={15} />
+                    <span>{l.text || "空文字层"}</span>
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="layer-order">
+              <IconButton
+                icon={ArrowUp}
+                label="文字上移一层"
+                disabled={!layer}
+                onClick={() => onReorder(1)}
+              />
+              <IconButton
+                icon={ArrowDown}
+                label="文字下移一层"
+                disabled={!layer}
+                onClick={() => onReorder(-1)}
+              />
+            </div>
+          </>
+        )}
       </section>
-      {layer && (
+      {layer && !editingAll && (
         <>
           <section className="text-properties">
             <label className="stacked-field">

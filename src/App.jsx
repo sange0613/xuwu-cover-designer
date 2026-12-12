@@ -45,6 +45,7 @@ export default function App() {
   const [exportResult, setExportResult] = useState(null);
   const [exportMessage, setExportMessage] = useState("");
   const fileInput = useRef(null);
+  const replacementInput = useRef(null);
   const templateInput = useRef(null);
   const fontInput = useRef(null);
   const canvas = useRef(null);
@@ -103,6 +104,13 @@ export default function App() {
     replaceLayers([...photo.layers, layer]);
     setSelectedId(layer.id);
     setMobileTab("inspector");
+    requestAnimationFrame(() => {
+      const field = document.querySelector(
+        ".text-properties textarea, .quick-fields label:last-child textarea",
+      );
+      field?.focus();
+      field?.select();
+    });
   };
   const copyLayer = () => {
     const source = photo?.layers.find((l) => l.id === selectedId);
@@ -155,6 +163,21 @@ export default function App() {
     return () => window.removeEventListener("keydown", handler);
   });
 
+  const replacePhoto = async (file) => {
+    if (!file || !photo) return;
+    try {
+      const image = await readPhoto(file);
+      update((d) => ({
+        ...d,
+        photos: d.photos.map((p) =>
+          p.id === photo.id ? { ...p, ...image, name: file.name } : p,
+        ),
+      }));
+      setMobileTab("canvas");
+    } catch (error) {
+      notify(error.message);
+    }
+  };
   const addPhotos = async (files) => {
     if (!files) {
       fileInput.current.click();
@@ -487,6 +510,7 @@ export default function App() {
           size={doc.size}
           onSize={(size) => update((d) => ({ ...d, size }))}
           onAddText={addLayer}
+          onReplace={() => replacementInput.current.click()}
           fit={doc.fit}
           selectedId={selectedId}
           onSelect={setSelectedId}
@@ -533,6 +557,17 @@ export default function App() {
           onFit={(fit) => update((d) => ({ ...d, fit }))}
         />
       </div>
+      <input
+        ref={replacementInput}
+        type="file"
+        hidden
+        accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp"
+        aria-label="替换底图文件"
+        onChange={(e) => {
+          void replacePhoto(e.target.files[0]);
+          e.target.value = "";
+        }}
+      />
       <input
         ref={fileInput}
         type="file"

@@ -70,11 +70,11 @@ export function Library({
       <section className="photos-section">
         <div className="section-heading">
           <h2>
-            封面图片列表 <span>· {doc.photos.length} 张</span>
+            图片 <span>{doc.photos.length} 张</span>
           </h2>
         </div>
         <div className="photo-actions">
-          <button className="button primary" onClick={() => onAddPhotos()}>
+          <button className="button" onClick={() => onAddPhotos()}>
             <Plus size={16} />
             添加图片
           </button>
@@ -112,7 +112,7 @@ export function Library({
           <h2>我的模板</h2>
         </div>
         <button
-          className="button primary full-width template-apply"
+          className="button subtle full-width template-apply"
           disabled={!selectedTemplate || !photo}
           onClick={() => onApplyTemplate(selectedTemplate)}
         >
